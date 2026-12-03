@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12342b">
+<title>Tadka & Wok · Menu</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['"Young Serif"','Georgia','serif'],sans:['Figtree','system-ui','sans-serif']}}}}</script>
+<style>
+:root{--bg:#f6efe0;--surf:rgba(255,252,244,.74);--ink:#1f2a25;--mut:#5d6b64;--acc:#12342b;--onacc:#f6efe0;--gold:#c8962a;--line:rgba(18,52,43,.14);--blob1:#d9c28a;--blob2:#9fc2ae}
+.dark{--bg:#14181a;--surf:rgba(34,40,42,.72);--ink:#f3ead6;--mut:#a9b2ac;--acc:#e0b04a;--onacc:#14181a;--gold:#e0b04a;--line:rgba(255,255,255,.12);--blob1:#6b4f12;--blob2:#1d4a3c}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .4s,color .4s;-webkit-tap-highlight-color:transparent}
+.glass{background:var(--surf);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--line)}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:float 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes float{to{transform:translate(30px,-40px) scale(1.15)}}
+.btn{min-height:44px;transition:transform .15s,background .2s,box-shadow .2s}.btn:active{transform:scale(.94)}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--ink);transition:all .25s}
+.pill.on{background:var(--acc);color:var(--onacc);border-color:var(--acc);transform:scale(1.04)}
+.pill small{opacity:.65;margin-left:4px}
+.card{display:flex;gap:12px;padding:10px;border-radius:20px;box-shadow:0 6px 20px -10px rgba(0,0,0,.3)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}.rv.in{opacity:1;transform:none}
+.img{width:96px;min-height:112px;border-radius:14px;display:grid;place-items:center;font-size:40px;position:relative;flex-shrink:0;overflow:hidden}
+.img::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s}
+.card:hover .img::after,.card:active .img::after{transform:translateX(100%)}
+.chip{position:absolute;bottom:5px;left:5px;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:2px 7px;display:flex;gap:3px;align-items:center}
+.tag{font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 8px;display:inline-block}
+.t-b{background:var(--gold);color:#1a1405;animation:glow 2.2s ease-in-out infinite}
+.t-c{border:1px solid var(--gold);color:var(--gold)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,150,42,.0)}50%{box-shadow:0 0 12px 3px rgba(200,150,42,.6)}}
+.addb{min-height:44px;padding:0 20px;border-radius:14px;border:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:14px;transition:all .2s}
+.addb:hover{background:var(--acc);color:var(--onacc)}.addb:active{transform:scale(.92)}
+.step{display:inline-flex;align-items:center;background:var(--acc);color:var(--onacc);border-radius:14px;animation:pop .25s}
+.step button{width:44px;height:44px;font-size:20px}.step b{min-width:22px;text-align:center;display:inline-block}
+.bump{animation:bump .3s}@keyframes bump{50%{transform:scale(1.5)}}@keyframes pop{from{transform:scale(.8);opacity:.4}}
+#menu{transition:opacity .18s,transform .18s}#menu.out{opacity:0;transform:translateY(8px)}
+.sk{background:linear-gradient(90deg,var(--line) 25%,rgba(255,255,255,.25) 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:20px;height:132px}
+@keyframes sh{to{background-position:-200% 0}}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;background:var(--line);transition:background .3s;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+#veg:checked+.sw{background:#2f8a4a}#veg:checked+.sw::after{transform:translateX(22px)}
+#veg:focus-visible+.sw,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sheet{transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1)}.sheet.open{transform:none}
+.bar{transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}.bar.show{transform:none}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#e5533d;animation:pd 1.6s infinite}@keyframes pd{0%{box-shadow:0 0 0 0 rgba(229,83,61,.6)}100%{box-shadow:0 0 0 10px rgba(229,83,61,0)}}
+.load-in{animation:li .8s ease both}@keyframes li{from{opacity:0;transform:translateY(-14px)}}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:2px 2px 8px}.hs::-webkit-scrollbar{display:none}
+.mini{scroll-snap-align:start;flex:0 0 138px;border-radius:18px;padding:10px;text-align:left}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="font-sans antialiased pb-32">
+<div class="blob" id="b1" style="width:280px;height:280px;background:var(--blob1);top:-60px;right:-80px"></div>
+<div class="blob" id="b2" style="width:300px;height:300px;background:var(--blob2);bottom:10%;left:-120px;animation-delay:-5s"></div>
+<div id="prog" class="fixed top-0 left-0 h-[3px] z-50" style="width:0;background:var(--gold)"></div>
+
+<header id="hdr" class="glass sticky top-0 z-40 rounded-b-3xl load-in" style="border-top:0">
+  <div class="max-w-xl mx-auto px-4 pt-3 pb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl grid place-items-center shrink-0" style="background:var(--acc);color:var(--onacc)"><i data-lucide="chef-hat" class="w-6 h-6"></i></div>
+      <div class="min-w-0 flex-1">
+        <h1 id="rn" class="font-display text-[22px] leading-tight truncate"></h1>
+        <p class="text-[13px]" style="color:var(--mut)">Authentic North Indian &amp; Chinese</p>
+      </div>
+      <button id="theme" class="btn glass w-11 rounded-full grid place-items-center shrink-0" aria-label="Toggle dark mode"><i data-lucide="moon" class="w-5 h-5"></i></button>
+    </div>
+    <div class="flex items-center gap-2 mt-2 text-xs">
+      <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-bold" style="background:var(--gold);color:#1a1405"><i data-lucide="utensils" class="w-3 h-3"></i> Multi-Cuisine</span>
+      <span class="inline-flex items-center gap-1" style="color:var(--mut)"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span id="loc"></span></span>
+    </div>
+    <div class="relative mt-2.5">
+      <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color:var(--mut)"></i>
+      <input id="q" type="search" placeholder="Search dishes, e.g. paneer  ( / )" aria-label="Search dishes" class="w-full h-12 rounded-2xl pl-10 pr-4 text-[15px] glass" style="color:var(--ink)">
+    </div>
+  </div>
+  <nav class="max-w-xl mx-auto"><div id="pills" class="flex gap-2 overflow-x-auto px-4 pb-3 pt-1" style="scrollbar-width:none" role="tablist"></div></nav>
+</header>
+
+<main class="max-w-xl mx-auto px-4">
+  <div class="glass rounded-2xl p-3 mt-4 flex items-center gap-3 load-in" style="animation-delay:.2s">
+    <span class="pulse-dot shrink-0"></span>
+    <p class="text-sm"><b>Lunch Combo ₹399</b> · any starter + main + naan. Ask your waiter.</p>
+  </div>
+  <div id="menuTop" class="flex items-center justify-between py-4">
+    <p class="text-sm" style="color:var(--mut)"><b id="count" style="color:var(--ink)"></b> dishes</p>
+    <label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
+      <span class="text-sm font-semibold">Veg only</span>
+      <input id="veg" type="checkbox" class="sr-only"><span class="sw"></span>
+    </label>
+  </div>
+  <div id="menu" aria-live="polite"></div>
+  <div id="empty" class="hidden text-center py-12">
+    <svg viewBox="0 0 120 120" class="w-32 h-32 mx-auto" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="64" r="34"/><circle cx="60" cy="64" r="22" opacity=".5"/><path d="M14 20v26M20 20v26M26 20v26M14 46h12M20 46v54M104 20c-8 6-10 20-4 34h4v46"/></svg>
+    <p class="font-display text-xl mt-3">Nothing matches that</p>
+    <p class="text-sm mt-1" style="color:var(--mut)">Check the spelling or clear your filters to see the full menu.</p>
+    <button id="reset" class="btn mt-4 px-6 rounded-2xl font-bold" style="background:var(--acc);color:var(--onacc)">Reset filters</button>
+  </div>
+</main>
+
+<footer class="max-w-xl mx-auto px-4 mt-10">
+  <div class="glass rounded-3xl p-4">
+    <button id="wifi" class="btn w-full flex items-center justify-between rounded-2xl px-4 text-left py-3" style="border:1.5px dashed var(--gold)">
+      <span class="flex items-center gap-3"><i data-lucide="wifi" class="w-5 h-5" style="color:var(--gold)"></i><span><span class="block text-xs" style="color:var(--mut)">Free Wi-Fi</span><span class="font-semibold">Password: <span id="pw"></span></span></span></span>
+      <span id="wh" class="text-xs font-bold" style="color:var(--gold)">Tap to copy</span>
+    </button>
+    <div class="grid grid-cols-2 gap-2.5 mt-3 text-sm font-semibold">
+      <a id="ig" target="_blank" rel="noopener" class="btn glass rounded-2xl flex items-center justify-center gap-2"><i data-lucide="instagram" class="w-4 h-4"></i>Instagram</a>
+      <a id="wa" target="_blank" rel="noopener" class="btn glass rounded-2xl flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>WhatsApp</a>
+      <a id="tel" class="btn glass rounded-2xl flex items-center justify-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i>Call us</a>
+      <a id="dir" target="_blank" rel="noopener" class="btn glass rounded-2xl flex items-center justify-center gap-2"><i data-lucide="navigation" class="w-4 h-4"></i>Directions</a>
+      <a id="rev" target="_blank" rel="noopener" class="btn col-span-2 rounded-2xl flex items-center justify-center gap-2" style="background:var(--acc);color:var(--onacc)"><i data-lucide="star" class="w-4 h-4"></i>Rate us on Google</a>
+    </div>
+  </div>
+  <p class="text-center text-[11px] mt-4" style="color:var(--mut)">Prices in ₹, inclusive of taxes.</p>
+</footer>
+
+<button id="top" class="btn glass fixed right-4 bottom-24 z-30 w-11 rounded-full grid place-items-center opacity-0 pointer-events-none transition-opacity" aria-label="Back to top"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
+
+<div id="bd" class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+<section id="sheet" class="sheet fixed inset-x-0 bottom-0 z-50" aria-label="Table Shortlist" role="dialog">
+  <div class="max-w-xl mx-auto rounded-t-3xl p-5 max-h-[78vh] flex flex-col" style="background:var(--bg);border:1px solid var(--line);box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="font-display text-xl">Table Shortlist</h2>
+      <div class="flex items-center gap-1"><button id="clr" class="btn px-3 text-sm font-semibold" style="color:#e5533d">Clear all</button><button id="cls" class="btn w-11 rounded-full grid place-items-center" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+    </div>
+    <ul id="lines" class="overflow-y-auto flex-1"></ul>
+    <div class="pt-3 mt-2 flex items-center justify-between" style="border-top:1px solid var(--line)">
+      <span class="text-sm" style="color:var(--mut)">Estimated bill<br><span class="text-[11px]">Show this screen to your waiter</span></span>
+      <span id="stot" class="font-display text-2xl"></span>
+    </div>
+  </div>
+</section>
+<button id="bar" class="bar glass fixed left-3 right-3 bottom-3 z-40 max-w-xl mx-auto rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3" style="background:var(--acc);color:var(--onacc);border:0" aria-label="Open Table Shortlist">
+  <span class="flex items-center gap-3 min-w-0"><span id="prev" class="flex -space-x-2 shrink-0"></span><span class="text-left"><span class="block text-[11px] opacity-75">Table Shortlist</span><b id="bc" class="text-sm"></b></span></span>
+  <span class="flex items-center gap-1.5 font-bold text-lg"><span id="bt"></span><i data-lucide="chevron-up" class="w-4 h-4"></i></span>
+</button>
+
+<script>
+const C={name:'Tadka & Wok',city:'Ludhiana, Punjab',wifi:'tadka@2026',phone:'+919800000000',wa:'919800000000',ig:'https://instagram.com/',rev:'https://g.page/'};
+const CATS=['Starters','Soups','Main Course','Chinese','Breads & Rice','Beverages','Desserts'];
+// [id, category, name, description, price, veg, tag(B=Bestseller,C=Chef's Special), prep minutes, emoji, hue]
+const MENU=[
+[1,'Starters','Paneer Tikka','Charred cottage cheese with mint chutney and onion rings.',280,1,'B',15,'🧀',35],
+[2,'Starters','Hara Bhara Kebab','Spinach and green pea patties, pan-seared until crisp.',240,1,'',15,'🥬',130],
+[3,'Starters','Chicken Tandoori','Clay-oven chicken marinated overnight in yogurt and spice.',360,0,'B',25,'🍗',15],
+[4,'Soups','Tomato Basil Soup','Slow-roasted tomatoes, basil and a swirl of cream.',130,1,'',8,'🍅',8],
+[5,'Soups','Sweet Corn Chicken Soup','Silky corn broth with shredded chicken and egg ribbons.',150,0,'',10,'🥣',45],
+[6,'Main Course','Dal Makhani','Black lentils simmered overnight with butter and cream.',260,1,'B',15,'🍲',20],
+[7,'Main Course','Shahi Paneer','Paneer in a silky cashew and tomato gravy.',300,1,'',18,'🍛',28],
+[8,'Main Course','Kadhai Paneer','Peppers and paneer in freshly ground kadhai masala.',290,1,'',18,'🌶️',5],
+[9,'Main Course','Butter Chicken','Tandoori chicken in a rich, buttery tomato gravy.',420,0,'C',22,'🍛',12],
+[10,'Chinese','Veg Hakka Noodles','Wok-tossed noodles with crunchy vegetables and soy.',180,1,'',12,'🍜',40],
+[11,'Chinese','Chilli Paneer','Crisp paneer in a hot, tangy garlic-chilli glaze.',250,1,'C',15,'🌶️',2],
+[12,'Chinese','Veg Manchurian','Vegetable dumplings in a bold ginger-garlic sauce.',200,1,'',15,'🥟',30],
+[13,'Chinese','Chicken Fried Rice','Smoky wok rice with egg, chicken and spring onion.',230,0,'',14,'🍚',50],
+[14,'Breads & Rice','Butter Naan','Soft tandoor-baked naan brushed with white butter.',120,1,'B',10,'🫓',42],
+[15,'Breads & Rice','Garlic Naan','Naan topped with roasted garlic and fresh coriander.',140,1,'',10,'🧄',48],
+[16,'Breads & Rice','Jeera Rice','Fragrant basmati tempered with cumin and ghee.',160,1,'',10,'🍚',55],
+[17,'Breads & Rice','Veg Biryani','Basmati layered with vegetables, saffron and mint, with raita.',240,1,'C',25,'🍛',38],
+[18,'Beverages','Cold Coffee','Thick, creamy and chilled, topped with ice cream.',140,1,'B',6,'🥤',25],
+[19,'Beverages','Masala Lemon Soda','Fresh lime, black salt and roasted cumin over fizzy soda.',120,1,'',4,'🍋',70],
+[20,'Desserts','Gulab Jamun','Warm khoya dumplings soaked in cardamom syrup.',120,1,'',5,'🍯',22],
+[21,'Desserts','Brownie with Ice Cream','Hot fudge brownie with vanilla ice cream.',190,1,'C',8,'🍫',18],
+[22,'Desserts','Rasmalai','Soft cheese discs in chilled saffron-pistachio milk.',160,1,'',5,'🥛',46]
+];
+const $=s=>document.querySelector(s),R=n=>'₹'+n.toLocaleString('en-IN');
+const cart={};let cat='All',q='',veg=false,ready=false;
+const get=id=>MENU.find(m=>m[0]==id);
+const grad=h=>`linear-gradient(135deg,hsl(${h} 70% 62%),hsl(${(h+30)%360} 65% 38%))`;
+const mark=v=>v?'<span class="inline-flex w-[18px] h-[18px] border-2 border-green-600 rounded-[3px] items-center justify-center shrink-0" title="Vegetarian"><span class="w-2 h-2 rounded-full bg-green-600"></span></span>':'<span class="inline-flex w-[18px] h-[18px] border-2 border-red-700 rounded-[3px] items-center justify-center shrink-0" title="Non-vegetarian"><span style="border-inline:4.5px solid transparent;border-bottom:8px solid #b91c1c"></span></span>';
+const match=(m,c)=>(!veg||m[5])&&(c==='All'||m[1]===c)&&(m[2]+' '+m[1]+' '+m[3]).toLowerCase().includes(q);
+const list=()=>MENU.filter(m=>match(m,cat));
+function ctrl(id){const n=cart[id]||0;return n?`<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button><b>${n}</b><button data-add="${id}" aria-label="Add one">+</button></span>`:`<button class="addb" data-add="${id}">+ Add</button>`}
+const tag=t=>t==='B'?'<span class="tag t-b">★ Bestseller</span>':t==='C'?'<span class="tag t-c">Chef’s Special</span>':'';
+function card(m,i){return `<article class="card glass rv" style="transition-delay:${(i%6)*70}ms">
+<div class="img" style="background:${grad(m[9])}"><span>${m[8]}</span><span class="chip"><i data-lucide="clock" class="w-2.5 h-2.5"></i>${m[7]} min</span></div>
+<div class="flex-1 min-w-0 flex flex-col py-0.5">
+<div class="flex items-center gap-1.5">${mark(m[5])}<span class="text-[11px]" style="color:var(--mut)">${m[1]}</span>${tag(m[6])?'<span class="ml-auto">'+tag(m[6])+'</span>':''}</div>
+<h3 class="font-semibold text-[16px] leading-snug mt-1">${m[2]}</h3>
+<p class="text-[13px] leading-snug mt-0.5" style="color:var(--mut)">${m[3]}</p>
+<div class="flex items-center justify-between mt-auto pt-2"><span class="font-display text-lg">${R(m[4])}</span><span data-ctrl="${m[0]}">${ctrl(m[0])}</span></div>
+</div></article>`}
+function mini(m){return `<div class="mini glass"><div class="text-3xl">${m[8]}</div><div class="font-semibold text-sm mt-1 leading-tight h-9 overflow-hidden">${m[2]}</div><div class="flex items-center justify-between mt-1"><span class="font-display">${R(m[4])}</span><span data-ctrl="${m[0]}">${ctrl(m[0])}</span></div></div>`}
+function render(){
+  const items=list();let h='';
+  if(cat==='All'&&!q){const p=items.filter(m=>m[6]==='B');if(p.length)h+=`<section class="mb-6"><h2 class="font-display text-xl mb-2">Customer favourites</h2><div class="hs">${p.map(mini).join('')}</div></section>`}
+  let i=0;
+  CATS.forEach(c=>{const l=items.filter(m=>m[1]===c);if(!l.length)return;
+    h+=`<section class="mb-7"><h2 class="font-display text-2xl mb-3">${c} <small class="text-sm font-sans" style="color:var(--mut)">${l.length}</small></h2><div class="space-y-3">${l.map(m=>card(m,i++)).join('')}</div></section>`});
+  $('#menu').innerHTML=h;$('#count').textContent=items.length;$('#empty').classList.toggle('hidden',items.length>0);
+  lucide.createIcons();observe();pills();
+}
+function skeleton(){$('#menu').innerHTML='<div class="space-y-3">'+'<div class="sk"></div>'.repeat(4)+'</div>'}
+function pills(){$('#pills').innerHTML=['All',...CATS].map(c=>{const n=MENU.filter(m=>match(m,c)).length;return `<button role="tab" aria-selected="${c===cat}" class="pill ${c===cat?'on':''}" data-pill="${c}">${c}<small>${n}</small></button>`}).join('')}
+function change(fn){const m=$('#menu');m.classList.add('out');setTimeout(()=>{fn();render();m.classList.remove('out')},180)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+function observe(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+
+function cartUI(bump){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0),n=ids.reduce((s,k)=>s+cart[k],0),t=ids.reduce((s,k)=>s+cart[k]*get(k)[4],0);
+  $('#bar').classList.toggle('show',n>0);
+  $('#bc').textContent=n+(n===1?' item':' items');$('#bt').textContent=R(t);$('#stot').textContent=R(t);
+  $('#prev').innerHTML=ids.slice(0,3).map(k=>`<span class="w-8 h-8 rounded-full grid place-items-center text-base border-2" style="background:${grad(get(k)[9])};border-color:var(--acc)">${get(k)[8]}</span>`).join('');
+  $('#lines').innerHTML=ids.map(k=>{const m=get(k);return `<li class="py-2 flex items-center gap-3" style="border-bottom:1px solid var(--line)">${mark(m[5])}<span class="flex-1 text-sm font-semibold leading-tight">${m[2]}<br><span class="font-normal" style="color:var(--mut)">${R(m[4])} each</span></span><span class="step"><button data-dec="${k}" aria-label="Remove one ${m[2]}">−</button><b>${cart[k]}</b><button data-add="${k}" aria-label="Add one ${m[2]}">+</button></span><span class="w-16 text-right font-semibold text-sm">${R(cart[k]*m[4])}</span></li>`}).join('');
+  if(bump){$('#bc').classList.remove('bump');void $('#bc').offsetWidth;$('#bc').classList.add('bump')}
+  if(!n)setSheet(false);
+}
+function setCart(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);
+  document.querySelectorAll(`[data-ctrl="${id}"]`).forEach(e=>{e.innerHTML=ctrl(id)});
+  cartUI(true);}
+function setSheet(o){$('#sheet').classList.toggle('open',o);$('#bd').classList.toggle('opacity-0',!o);$('#bd').classList.toggle('pointer-events-none',!o);if(o)lucide.createIcons()}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),d=e.target.closest('[data-dec]'),p=e.target.closest('[data-pill]');
+  if(a)setCart(a.dataset.add,1);else if(d)setCart(d.dataset.dec,-1);
+  else if(p&&p.dataset.pill!==cat){change(()=>{cat=p.dataset.pill});p.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});window.scrollTo({top:Math.max(0,$('#menuTop').offsetTop-$('#hdr').offsetHeight-8),behavior:'smooth'})}
+});
+$('#bar').onclick=()=>setSheet(true);$('#bd').onclick=$('#cls').onclick=()=>setSheet(false);
+$('#clr').onclick=()=>{Object.keys(cart).forEach(k=>{if(cart[k])setCart(k,-cart[k])})};
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>change(()=>{q=e.target.value.trim().toLowerCase()}),150)});
+$('#veg').onchange=e=>change(()=>{veg=e.target.checked});
+$('#reset').onclick=()=>{$('#q').value='';$('#veg').checked=false;change(()=>{q='';veg=false;cat='All'})};
+$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');$('#theme').innerHTML=`<i data-lucide="${d?'sun':'moon'}" class="w-5 h-5"></i>`;lucide.createIcons()};
+$('#wifi').onclick=()=>{const ok=()=>{$('#wh').textContent='Copied ✓';setTimeout(()=>$('#wh').textContent='Tap to copy',1800)};try{navigator.clipboard.writeText(C.wifi).then(ok,()=>{})}catch(_){}};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')setSheet(false);
+  if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
+});
+window.addEventListener('scroll',()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  $('#prog').style.width=(h>0?y/h*100:0)+'%';
+  $('#b1').style.marginTop=(y*.12)+'px';$('#b2').style.marginBottom=(y*.08)+'px';
+  const t=$('#top');t.style.opacity=y>500?1:0;t.style.pointerEvents=y>500?'auto':'none';
+},{passive:true});
+
+if(matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');$('#theme').innerHTML='<i data-lucide="sun" class="w-5 h-5"></i>'}
+document.title=C.name+' · Menu';$('#rn').textContent=C.name;$('#loc').textContent=C.city;$('#pw').textContent=C.wifi;
+$('#ig').href=C.ig;$('#rev').href=C.rev;$('#wa').href='https://wa.me/'+C.wa;$('#tel').href='tel:'+C.phone;
+$('#dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.name+' '+C.city);
+pills();skeleton();lucide.createIcons();
+setTimeout(()=>{render();cartUI()},850);
+</script>
+</body>
+</html>
